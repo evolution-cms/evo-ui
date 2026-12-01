@@ -109,10 +109,7 @@ Localized entrypoints:
 
 UI dictionaries are available in Ukrainian, English, German, French and Polish.
 Ukrainian is the completeness reference: every supported dictionary must have
-the same keys and interpolation placeholders. Russian intentionally loads the
-Ukrainian dictionary instead of maintaining separate translations. Russian
-documentation entrypoints link to their Ukrainian counterparts, so corrections
-have a single source.
+the same keys and interpolation placeholders.
 
 Update every localized documentation page affected by a public API change.
 The localization consistency checks run as part of `composer test`.

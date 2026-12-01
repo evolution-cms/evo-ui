@@ -5,7 +5,7 @@ page is only a language and navigation entrypoint.
 
 Canonical implementation docs are English-first and live under
 [`docs/en`](en/README.md). Localized release entrypoints live under `docs/uk`,
-`docs/pl`, `docs/de`, and `docs/fr`.
+`docs/pl`, `docs/de`, `docs/fr`, and `docs/ru`.
 
 ## Languages
 
@@ -14,7 +14,7 @@ Canonical implementation docs are English-first and live under
 - [Deutsch](de/README.md)
 - [Français](fr/README.md)
 - [Polski](pl/README.md)
-- [ru — український fallback](ru/README.md)
+- [ru](ru/README.md)
 
 ## Locale Status
 
@@ -25,11 +25,10 @@ Canonical implementation docs are English-first and live under
 | `pl` | `complete` | Localized release entrypoints and core reference pages. |
 | `de` | `complete` | Localized release entrypoints and core reference pages. |
 | `fr` | `complete` | Localized release entrypoints and core reference pages. |
-| `ru` | `fallback` | Every localized entrypoint links to the Ukrainian source. |
+| `ru` | `complete` | Release entrypoints and core reference pages. |
 
 Ukrainian defines localization completeness. All supported UI dictionaries
-must have the same keys and interpolation placeholders. Russian uses the
-Ukrainian dictionary directly, without a separate translation set.
+must have the same keys and interpolation placeholders.
 
 ## English Canonical Docs
 
