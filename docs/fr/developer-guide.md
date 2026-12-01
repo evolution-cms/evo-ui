@@ -60,3 +60,9 @@ La typographie des grands espaces de travail augmente progressivement à partir 
 ## Section active
 
 Les onglets internes (`.evo-ui-form-tab.is-active`) utilisent l’accent principal du thème pour le texte, l’icône et le soulignement. Indiquez la section courante avec `aria-current="page"` ; après la navigation, seul l’élément sélectionné doit conserver cet attribut.
+
+## Sélecteur de vue des tableaux
+
+Dans les espaces larges, le sélecteur tableau/liste et les filtres groupés grandissent avec la recherche. Leur hauteur totale inclut le cadre et les espacements internes et reste limitée à 44 px ; le Full HD conserve ses dimensions.
+
+Les règles `.evo-ui-view-toggle` et `.evo-ui-segmented` se trouvent dans la media query à partir de 2048 pixels CSS. Les boutons utilisent `--evo-ui-desktop-unit` ; leur hauteur soustrait le cadre et les espacements du groupe de `--evo-ui-control-height`. Cela concerne les tableaux standards et de module, notamment la liste des cours sLMS.

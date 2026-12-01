@@ -30,4 +30,3 @@ primitive. Якщо pattern з'являється в двох модулях, п
 Embedded resource tabs - це exception boundary. Вони можуть монтуватися
 всередині legacy Evolution document form, але shared buttons, fields і
 dirty-state behavior мають по можливості слідувати evo-ui contracts.
-

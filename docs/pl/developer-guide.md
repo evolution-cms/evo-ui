@@ -60,3 +60,9 @@ Od szerokości modułu 2048 pikseli CSS Evo UI powiększa razem tekst, kontrolki
 ## Aktywna sekcja
 
 Wewnętrzne karty formularza (`.evo-ui-form-tab.is-active`) używają głównego akcentu motywu dla tekstu, ikony i podkreślenia. Oznacz bieżącą sekcję nawigacji atrybutem `aria-current="page"`; po przejściu powinien go zachować tylko wybrany element.
+
+## Przełącznik widoku tabeli
+
+W szerokim obszarze przełącznik tabela/lista i grupowane filtry powiększają się razem z wyszukiwaniem. Ich całkowita wysokość uwzględnia obramowanie i odstępy wewnętrzne i nie przekracza 44 px; Full HD zachowuje obecne rozmiary.
+
+Reguły `.evo-ui-view-toggle` i `.evo-ui-segmented` znajdują się w media query od 2048 pikseli CSS. Przyciski używają `--evo-ui-desktop-unit`; ich wysokość odejmuje obramowanie i odstępy grupy od `--evo-ui-control-height`. Dotyczy to zwykłych tabel i tabel modułów, w tym listy kursów sLMS.

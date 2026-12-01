@@ -59,3 +59,9 @@ Ab 2048 CSS-Pixeln Modulbreite vergrößert Evo UI Text, Bedienelemente, Symbole
 ## Aktiver Bereich
 
 Interne Formular-Tabs (`.evo-ui-form-tab.is-active`) verwenden den primären Themenakzent für Text, Symbol und Unterstreichung. Kennzeichnen Sie den aktuellen Navigationsbereich mit `aria-current="page"`; nach dem Wechsel darf nur der ausgewählte Eintrag dieses Attribut behalten.
+
+## Ansichtsumschalter für Tabellen
+
+In breiten Arbeitsbereichen wachsen der Tabellen-/Listenumschalter und gruppierte Filter zusammen mit der Suche. Ihre Gesamthöhe berücksichtigt Rahmen und Innenabstand und ist auf 44 px begrenzt; Full HD behält die bisherigen Größen.
+
+Die Regeln für `.evo-ui-view-toggle` und `.evo-ui-segmented` liegen im Media Query ab 2048 CSS-Pixeln. Die Schaltflächen verwenden `--evo-ui-desktop-unit`; ihre Höhe zieht Rahmen und Innenabstand der Gruppe von `--evo-ui-control-height` ab. Dies gilt für normale und Modultabellen, einschließlich der sLMS-Kursliste.

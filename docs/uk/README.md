@@ -3,8 +3,7 @@
 evo-ui - це спільна Livewire + DaisyUI база для сучасних manager-модулів
 Evolution CMS.
 
-Цей `uk` entrypoint є єдиною українською документаційною локаллю. Legacy
-значення Evolution manager `ua` нормалізується до `uk` і не має окремої папки
+Значення Evolution manager `ua` нормалізується до `uk` і не має окремої папки
 документації.
 
 Пакет використовується в `sArticles`, `dIssues`, `sLang`, `sSeo` і `dDocs` як

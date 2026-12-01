@@ -198,7 +198,7 @@ evo_ui_group('documentation', function (): void {
     evo_ui_test('localized dDocs guides follow the package documentation contract', function (): void {
         $readme = evo_ui_read('docs/README.md');
 
-        foreach (['en', 'uk', 'de', 'fr', 'pl'] as $language) {
+        foreach (['en', 'uk', 'de', 'fr', 'pl', 'ru'] as $language) {
             foreach (['README.md', 'user-guide.md', 'developer-guide.md', 'frontend-guide.md', 'configuration.md', 'reference.md', 'troubleshooting.md', 'documentation-standards.md', 'components/action-buttons.md', 'components/table.md', 'components/form.md'] as $file) {
                 evo_ui_assert(is_file(evo_ui_path('docs/' . $language . '/' . $file)), 'dDocs localized guide missing: ' . $language . '/' . $file);
             }
