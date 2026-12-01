@@ -99,3 +99,9 @@ Above 2048 CSS pixels of module viewport width, Evo UI scales text, controls, ic
 ## Active section
 
 Internal form tabs (`.evo-ui-form-tab.is-active`) use the theme primary accent for their text, icon and underline. Mark the current navigation section with `aria-current="page"`; after navigation, only the selected item should retain that attribute.
+
+## Table view switcher
+
+On wide workspaces, the table/list switcher and grouped filters grow alongside search. Their total height includes the frame and padding and is capped at 44 px; Full HD retains its existing sizes.
+
+The `.evo-ui-view-toggle` and `.evo-ui-segmented` rules live in the media query starting at 2048 CSS pixels. Buttons use `--evo-ui-desktop-unit`; their height subtracts the group border and padding from `--evo-ui-control-height`. This applies to both regular and module tables, including the sLMS course list.

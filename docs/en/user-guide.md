@@ -43,3 +43,7 @@ evo-ui buttons, inputs, cards, badges, colors and typography.
 ## Wide workspace sizing
 
 Above 2048 CSS pixels of module viewport width, Evo UI scales text, controls, icons, tabs, table rows and spacing together. Body text reaches 18 px at 2560 CSS pixels and is capped at 20 px; controls are capped at 44 px. Full HD (1920 CSS pixels) keeps the existing sizing. OS scaling, browser zoom and the module iframe determine the effective width. This does not change the legacy Manager toolbar.
+
+## Table view switcher
+
+On wide workspaces, the table/list switcher and grouped filters grow alongside search. Their total height includes the frame and padding and is capped at 44 px; Full HD retains its existing sizes.

@@ -7728,12 +7728,28 @@ select.evo-ui-select--multiple {
     .evo-ui-btn,
     .evo-ui-toggle-filter,
     .evo-ui-segmented button,
+    .evo-ui-view-toggle button,
     .evo-ui-pager button,
     .evo-ui-form-toolbar > .evo-ui-btn:not(.evo-ui-btn--icon) {
         font-size: calc(14 * var(--evo-ui-desktop-unit));
         min-height: var(--evo-ui-control-height);
         padding-inline: calc(11 * var(--evo-ui-desktop-unit));
         gap: calc(7 * var(--evo-ui-desktop-unit));
+    }
+
+    /* Group frames are part of the control height, as in the Full HD rules. */
+    .evo-ui-segmented,
+    .evo-ui-view-toggle {
+        padding: calc(2 * var(--evo-ui-desktop-unit));
+        border-radius: calc(7 * var(--evo-ui-desktop-unit));
+    }
+
+    .evo-ui-segmented button,
+    .evo-ui-view-toggle button {
+        min-width: calc(32 * var(--evo-ui-desktop-unit));
+        min-height: calc(var(--evo-ui-control-height) - 4 * var(--evo-ui-desktop-unit) - 2px);
+        padding: 0 calc(7 * var(--evo-ui-desktop-unit));
+        border-radius: calc(5 * var(--evo-ui-desktop-unit));
     }
 
     .evo-ui-btn--icon,
