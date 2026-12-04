@@ -412,27 +412,46 @@
         }
     }
 
+    var parentThemeObserver = null;
+
+    function disconnectParentTheme() {
+        if (parentThemeObserver) {
+            parentThemeObserver.disconnect();
+            parentThemeObserver = null;
+        }
+    }
+
     function observeParentTheme() {
         try {
-            if (!window.parent || window.parent === window || !window.parent.document || !window.MutationObserver) {
+            if (parentThemeObserver || !window.parent || window.parent === window || !window.parent.document || !window.MutationObserver) {
                 return;
             }
 
-            var observer = new MutationObserver(syncThemeIfChanged);
-            observer.observe(window.parent.document.documentElement, {
+            parentThemeObserver = new MutationObserver(syncThemeIfChanged);
+            parentThemeObserver.observe(window.parent.document.documentElement, {
                 attributes: true,
                 attributeFilter: ['class', 'data-theme', 'data-theme-mode']
             });
 
             if (window.parent.document.body) {
-                observer.observe(window.parent.document.body, {
+                parentThemeObserver.observe(window.parent.document.body, {
                     attributes: true,
                     attributeFilter: ['class', 'data-theme', 'data-theme-mode']
                 });
             }
         } catch (error) {
+            disconnectParentTheme();
         }
     }
+
+    // The parent document outlives a module iframe. Its observer would retain
+    // the old child Window and DOM on each reload, even after garbage collection.
+    // Reconnect on pageshow for a page restored from the back/forward cache.
+    window.addEventListener('pagehide', disconnectParentTheme);
+    window.addEventListener('pageshow', function () {
+        observeParentTheme();
+        syncThemeIfChanged();
+    });
 
     function initLayout(layout) {
         if (layout.__evoInitialized) {
