@@ -2355,6 +2355,50 @@ evo_ui_group('navigation-aside', function (): void {
     });
 });
 
+evo_ui_group('manager-theme', function () use ($root): void {
+    require_once $root . '/src/Support/ManagerContext.php';
+
+    $context = static fn (?string $cookie, int $system, string $version) => new class ($cookie, $system, $version) extends \EvoUI\Support\ManagerContext {
+        public function __construct(private ?string $cookie, private int $system, private string $version)
+        {
+        }
+
+        protected function managerThemeModes(): array
+        {
+            return ['', 'lightness', 'light', 'dark', 'darkness'];
+        }
+
+        protected function themeModeCookie(): mixed
+        {
+            return $this->cookie;
+        }
+
+        protected function systemThemeMode(): int
+        {
+            return $this->system;
+        }
+
+        protected function coreVersion(): string
+        {
+            return $this->version;
+        }
+    };
+
+    evo_ui_test('the dark mode of Evolution 3.6 keeps module pages light', function () use ($context): void {
+        evo_ui_assert_same('evolight', $context('3', 0, '3.6.0')->theme(), 'Mode 3 on 3.6 darkens only the navigation.');
+        evo_ui_assert_same('light', $context(null, 0, '3.6.1')->themeMode(), 'The 3.6 default (dark navigation) gives light pages.');
+        evo_ui_assert_same('evodarkness', $context('4', 0, '3.6.0')->theme(), 'Darkness stays a dark page on 3.6.');
+    });
+    evo_ui_test('the dark mode before Evolution 3.6 stays a dark page', function () use ($context): void {
+        evo_ui_assert_same('evodark', $context('3', 0, '3.5.12')->theme(), 'Mode 3 on 3.5 is fully dark.');
+        evo_ui_assert_same('evodark', $context(null, 0, '')->theme(), 'Without a known core version nothing changes.');
+    });
+    evo_ui_test('the cookie wins over the site setting', function () use ($context): void {
+        evo_ui_assert_same('evolightness', $context('1', 4, '3.6.0')->theme(), 'A manager\'s own switch overrides the setting.');
+        evo_ui_assert_same('evodarkness', $context(null, 4, '3.6.0')->theme(), 'Without a cookie the setting applies.');
+    });
+});
+
 if (evo_ui_exit_code($failed) !== 0) {
     echo "FAIL {$failed} tests / {$assertions} assertions\n";
     exit(1);
