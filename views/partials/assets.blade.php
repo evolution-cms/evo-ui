@@ -24,6 +24,7 @@
         defaultLight: @json($defaultLight),
         defaultDark: @json($defaultDark),
         managerThemeModes: @json($managerThemeModes),
+        darkNavigationOnly: @json(app(\EvoUI\Support\ManagerContext::class)->darkModeKeepsPagesLight()),
         labels: Object.assign(window.EvoUI.config && window.EvoUI.config.labels || {}, {
             actionCancel: @json(__('evo::global.action_cancel')),
             actionDelete: @json(__('evo::global.action_delete')),

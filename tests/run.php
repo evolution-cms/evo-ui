@@ -2393,6 +2393,13 @@ evo_ui_group('manager-theme', function () use ($root): void {
         evo_ui_assert_same('evodark', $context('3', 0, '3.5.12')->theme(), 'Mode 3 on 3.5 is fully dark.');
         evo_ui_assert_same('evodark', $context(null, 0, '')->theme(), 'Without a known core version nothing changes.');
     });
+    evo_ui_test('the page script follows the same reading of the dark mode', function (): void {
+        evo_ui_assert_contains('darkNavigationOnly: @json(app(\\EvoUI\\Support\\ManagerContext::class)->darkModeKeepsPagesLight()),', evo_ui_read('views/partials/assets.blade.php'), 'Every page with the assets must tell the script how the core reads the dark mode.');
+        $js = evo_ui_read('resources/js/evo-ui.js');
+        evo_ui_assert_contains("var darkNavigationOnly = config.darkNavigationOnly === true;", $js, 'The script must read the flag.');
+        evo_ui_assert_contains("theme = darkNavigationOnly ? defaultLight : defaultDark;", $js, 'A numeric or named dark mode must follow the flag.');
+        evo_ui_assert_contains("return darkNavigationOnly ? defaultLight : defaultDark;", $js, 'The parent manager\'s .dark class must follow the flag.');
+    });
     evo_ui_test('the cookie wins over the site setting', function () use ($context): void {
         evo_ui_assert_same('evolightness', $context('1', 4, '3.6.0')->theme(), 'A manager\'s own switch overrides the setting.');
         evo_ui_assert_same('evodarkness', $context(null, 4, '3.6.0')->theme(), 'Without a cookie the setting applies.');

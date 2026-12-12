@@ -118,7 +118,8 @@ class ManagerContext
         return function_exists('evo') ? (int) evo()->getConfig('manager_theme_mode') : 0;
     }
 
-    protected function darkModeKeepsPagesLight(): bool
+    /** True on Evolution 3.6+, where the manager's "dark" mode darkens only the header and the tree. */
+    public function darkModeKeepsPagesLight(): bool
     {
         $version = $this->coreVersion();
 

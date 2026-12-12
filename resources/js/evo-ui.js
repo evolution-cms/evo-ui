@@ -6,6 +6,8 @@
     var defaultLight = config.defaultLight || 'evolight';
     var defaultDark = config.defaultDark || 'evodark';
     var managerThemeModes = config.managerThemeModes || ['', 'lightness', 'light', 'dark', 'darkness'];
+    // Evolution 3.6+: the manager's "dark" mode (and its .dark class) darkens only the navigation; pages stay light.
+    var darkNavigationOnly = config.darkNavigationOnly === true;
 
     window.EvoUI = window.EvoUI || {};
     root.classList.add('evo-ui-page');
@@ -81,7 +83,7 @@
             theme = 'evolightness';
         }
         if (theme === 'dark') {
-            theme = defaultDark;
+            theme = darkNavigationOnly ? defaultLight : defaultDark;
         }
         if (theme === 'darkness') {
             theme = 'evodarkness';
@@ -308,7 +310,7 @@
             return defaultLight;
         }
         if (element.classList.contains('dark')) {
-            return defaultDark;
+            return darkNavigationOnly ? defaultLight : defaultDark;
         }
 
         return null;
