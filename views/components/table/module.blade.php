@@ -52,6 +52,8 @@
         'class' => $surfaceClass,
         'data-evo-table' => $config['key'] ?? 'module',
         'data-evo-table-view' => $viewMode,
+        'data-evo-table-view-origin' => $controller->viewOrigin ?? 'default',
+        'data-evo-responsive-list' => (int) ($config['responsive_list'] ?? 1200),
         'data-evo-table-storage-key' => $storageKey,
         'data-evo-table-per-page' => $perPage,
         'data-evo-table-per-page-cookie' => $perPageCookieName,
@@ -137,7 +139,10 @@
                     </div>
                 @endif
 
-                <table class="evo-ui-table evo-ui-table--module">
+                <table @class([
+                    'evo-ui-table evo-ui-table--module',
+                    'evo-ui-table--equal-columns' => ($config['equal_columns'] ?? false) === true,
+                ])>
                     <thead>
                         <tr>
                             @foreach($columns as $column)

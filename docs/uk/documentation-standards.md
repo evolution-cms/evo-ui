@@ -11,6 +11,7 @@ Release documentation використовує:
 - `docs/pl`
 - `docs/de`
 - `docs/fr`
+- `docs/ru`
 
 `docs/ua` не створюємо. Legacy Evolution manager input `ua` мапиться на `uk`.
 

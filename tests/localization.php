@@ -23,7 +23,7 @@ foreach (['en', 'de', 'fr', 'pl', 'ru'] as $locale) {
         throw new RuntimeException('Russian dictionary must use Ukrainian fallback.');
     }
 }
-foreach (['en', 'uk', 'de', 'fr', 'pl'] as $locale) {
+foreach (['en', 'uk', 'de', 'fr', 'pl', 'ru'] as $locale) {
     $guide = file_get_contents($root . '/docs/' . $locale . '/developer-guide.md');
     foreach (['<x-slot:navigationAside>', 'DescriptionHtml::render($description)', '2048'] as $marker) {
         if (!str_contains($guide, $marker)) {
@@ -35,11 +35,10 @@ $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root .
 foreach ($iterator as $file) {
     if ($file->getExtension() !== 'md') { continue; }
     $relative = substr($file->getPathname(), strlen($root . '/docs/uk/'));
-    $fallbackPath = $root . '/docs/ru/' . $relative;
-    $fallback = file_get_contents($fallbackPath);
-    if (!preg_match('/\]\(([^)]+)\)/', $fallback, $link)
-        || realpath(dirname($fallbackPath) . '/' . $link[1]) !== realpath($file->getPathname())) {
-        throw new RuntimeException('Invalid Ukrainian documentation fallback: ' . $relative);
+    $localizedPath = $root . '/docs/ru/' . $relative;
+    if (!is_file($localizedPath)
+        || str_replace("\r\n", "\n", file_get_contents($localizedPath)) !== str_replace("\r\n", "\n", file_get_contents($file->getPathname()))) {
+        throw new RuntimeException('Documentation content mismatch: ru/' . $relative);
     }
 }
 $readme = file_get_contents($root . '/README.md');
