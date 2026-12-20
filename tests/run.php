@@ -2359,6 +2359,57 @@ evo_ui_group('navigation-aside', function (): void {
     });
 });
 
+evo_ui_group('manager-theme', function () use ($root): void {
+    require_once $root . '/src/Support/ManagerContext.php';
+
+    $context = static fn (?string $cookie, int $system, string $version) => new class ($cookie, $system, $version) extends \EvoUI\Support\ManagerContext {
+        public function __construct(private ?string $cookie, private int $system, private string $version)
+        {
+        }
+
+        protected function managerThemeModes(): array
+        {
+            return ['', 'lightness', 'light', 'dark', 'darkness'];
+        }
+
+        protected function themeModeCookie(): mixed
+        {
+            return $this->cookie;
+        }
+
+        protected function systemThemeMode(): int
+        {
+            return $this->system;
+        }
+
+        protected function coreVersion(): string
+        {
+            return $this->version;
+        }
+    };
+
+    evo_ui_test('the dark mode of Evolution 3.6 keeps module pages light', function () use ($context): void {
+        evo_ui_assert_same('evolight', $context('3', 0, '3.6.0')->theme(), 'Mode 3 on 3.6 darkens only the navigation.');
+        evo_ui_assert_same('light', $context(null, 0, '3.6.1')->themeMode(), 'The 3.6 default (dark navigation) gives light pages.');
+        evo_ui_assert_same('evodarkness', $context('4', 0, '3.6.0')->theme(), 'Darkness stays a dark page on 3.6.');
+    });
+    evo_ui_test('the dark mode before Evolution 3.6 stays a dark page', function () use ($context): void {
+        evo_ui_assert_same('evodark', $context('3', 0, '3.5.12')->theme(), 'Mode 3 on 3.5 is fully dark.');
+        evo_ui_assert_same('evodark', $context(null, 0, '')->theme(), 'Without a known core version nothing changes.');
+    });
+    evo_ui_test('the page script follows the same reading of the dark mode', function (): void {
+        evo_ui_assert_contains('darkNavigationOnly: @json(app(\\EvoUI\\Support\\ManagerContext::class)->darkModeKeepsPagesLight()),', evo_ui_read('views/partials/assets.blade.php'), 'Every page with the assets must tell the script how the core reads the dark mode.');
+        $js = evo_ui_read('resources/js/evo-ui.js');
+        evo_ui_assert_contains("var darkNavigationOnly = config.darkNavigationOnly === true;", $js, 'The script must read the flag.');
+        evo_ui_assert_contains("theme = darkNavigationOnly ? defaultLight : defaultDark;", $js, 'A numeric or named dark mode must follow the flag.');
+        evo_ui_assert_contains("return darkNavigationOnly ? defaultLight : defaultDark;", $js, 'The parent manager\'s .dark class must follow the flag.');
+    });
+    evo_ui_test('the cookie wins over the site setting', function () use ($context): void {
+        evo_ui_assert_same('evolightness', $context('1', 4, '3.6.0')->theme(), 'A manager\'s own switch overrides the setting.');
+        evo_ui_assert_same('evodarkness', $context(null, 4, '3.6.0')->theme(), 'Without a cookie the setting applies.');
+    });
+});
+
 evo_ui_group('declarative-packages', function (): void {
     evo_ui_test('card actions compile tab keys inside native button attributes', function (): void {
         exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__DIR__ . '/package-card-actions.php') . ' 2>&1', $output, $exit);
