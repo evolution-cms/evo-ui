@@ -2,7 +2,7 @@
 // Locale consistency checks do not bootstrap the CMS or contact external services.
 $root = dirname(__DIR__);
 $uk = require $root . '/lang/uk/global.php';
-foreach (['en', 'de', 'fr', 'pl', 'ru'] as $locale) {
+foreach (['en', 'de', 'fr', 'pl', 'ja', 'ru'] as $locale) {
     $dictionary = require $root . '/lang/' . $locale . '/global.php';
     if (array_diff_key($uk, $dictionary) || array_diff_key($dictionary, $uk)) {
         throw new RuntimeException('Dictionary key mismatch: ' . $locale);
@@ -48,4 +48,4 @@ foreach ($links[1] as $link) {
         throw new RuntimeException('Broken README link: ' . $link);
     }
 }
-echo 'Localization consistency passed: six locales, ' . count($uk) . " keys each, documentation and README links\n";
+echo 'Localization consistency passed: seven locales, ' . count($uk) . " keys each, documentation and README links\n";
