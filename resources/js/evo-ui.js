@@ -2014,11 +2014,7 @@
             }
 
             params.set(parameter, tab);
-            targetWindow.history.replaceState(
-                targetWindow.history.state,
-                targetWindow.document.title,
-                targetWindow.location.pathname + targetWindow.location.search + prefix + params.toString()
-            );
+            replaceHashParams({ targetWindow: targetWindow, prefix: prefix, params: params });
         } catch (error) {
             // Parent manager access is best-effort for embedded consumers.
         }
@@ -2190,8 +2186,31 @@
             return;
         }
 
+        var state = targetWindow.history.state;
+        var manager = targetWindow !== window && targetWindow.evo;
+
+        // The manager restores a session token only for an address it previously opened.
+        // Carry that marker across UI changes within the same module, never from a pasted URL.
+        if (state && state.evoTabSigned && manager && typeof manager.tabsAddressSigned === 'function'
+            && typeof manager.tabsUrlForStorage === 'function') {
+            var current = new URLSearchParams(targetWindow.location.hash.slice(parts.prefix.length));
+            if (!manager.tabsAddressSigned()) {
+                // Replacing the hash must not accidentally match an obsolete marker.
+                state = Object.assign({}, state);
+                delete state.evoTabSigned;
+            } else if (current.get('a') === '112') {
+                var frame = new URLSearchParams(window.location.search);
+                var id = current.get('id');
+                if (!id || frame.get('a') !== '112' || frame.get('id') !== id
+                    || parts.params.get('a') !== '112' || parts.params.get('id') !== id) {
+                    return;
+                }
+                state = Object.assign({}, state, { evoTabSigned: manager.tabsUrlForStorage(next) });
+            }
+        }
+
         targetWindow.history.replaceState(
-            targetWindow.history.state,
+            state,
             targetWindow.document.title,
             targetWindow.location.pathname + targetWindow.location.search + next
         );
