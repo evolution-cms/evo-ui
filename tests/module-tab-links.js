@@ -51,7 +51,64 @@ function click(tagName = 'A', overrides = {}) {
     };
 }
 
+// Exercise the URL writers with the manager's token-free history entry and a separate module iframe.
+function managerTab(signedAddress, frameId = 'shop') {
+    const source = fs.readFileSync(require.resolve('../resources/js/evo-ui.js'), 'utf8');
+    const address = '?a=112&id=shop&page=1';
+    const base = 'https://example.test/manager/';
+    function frame(url, state) {
+        const target = { location: new URL(url, base), document: { title: 'Module' } };
+        target.history = { state, replaceState(next, title, path) {
+            this.state = next;
+            target.location = new URL(path, base);
+        } };
+        return target;
+    }
+
+    const parent = frame('#' + address, { evoTabSigned: signedAddress, other: 42 });
+    parent.evo = {
+        tabsAddressSigned: () => parent.history.state.evoTabSigned === parent.location.hash.slice(1),
+        tabsUrlForStorage: hash => hash.slice(1),
+    };
+    const window = frame('?a=112&id=' + frameId + '&_token=fixture', null);
+    window.parent = parent;
+    const context = vm.createContext({ window, URL, URLSearchParams });
+    vm.runInContext(source.slice(source.indexOf('    function replaceModuleTabSearchParameter('),
+        source.indexOf('    function scheduleDefaultTableUrlStateCleanup(')), context);
+    return { parent, window, ...context };
+}
+
+function checkManagerReload() {
+    const address = '?a=112&id=shop&page=1';
+    const { parent, window, syncModuleTabUrl, cleanDefaultTableUrlState } = managerTab(address);
+    for (const tab of ['journal', 'dashboard']) {
+        syncModuleTabUrl('tab', tab);
+        assert.equal(parent.location.hash, '#' + address + '&tab=' + tab);
+        assert.equal(parent.evo.tabsAddressSigned(), true, 'Reload should restore the manager-opened module');
+        assert.equal(window.location.searchParams.get('_token'), 'fixture');
+    }
+    cleanDefaultTableUrlState({ getAttribute: () => null });
+    assert.equal(parent.history.state.evoTabSigned, '?a=112&id=shop&tab=dashboard');
+    assert.equal(parent.history.state.other, 42);
+    assert.doesNotMatch(parent.location.href + JSON.stringify(parent.history.state), /_token|fixture/);
+
+    for (const marker of [undefined, '?a=112&id=unrelated', address + '&tab=dashboard']) {
+        const tab = managerTab(marker);
+        tab.syncModuleTabUrl('tab', 'dashboard');
+        assert.equal(tab.parent.history.state.evoTabSigned, undefined, 'Never grant trust to an unverified address');
+    }
+    const legacy = managerTab(undefined);
+    delete legacy.parent.evo;
+    legacy.syncModuleTabUrl('get', 'orders');
+    assert.equal(legacy.parent.location.hash, '#' + address + '&get=orders');
+
+    const background = managerTab(address, 'other');
+    background.syncModuleTabUrl('tab', 'journal');
+    assert.equal(background.parent.location.hash, '#' + address, 'A background module cannot rewrite the active module');
+}
+
 async function run() {
+    checkManagerReload();
     assert.match(template, /\$isLink = \$href !== '' && \$href !== '#'/);
     assert.match(template, /\$tag = \$isLink \? 'a' : 'button'/);
     assert.match(template, /'href' => e\(\$href\)/);
