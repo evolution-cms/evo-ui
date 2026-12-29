@@ -143,6 +143,15 @@ evo_ui_group('package', function () use ($root): void {
         evo_ui_assert(isset($composer['autoload']['psr-4']['EvoUI\\']), 'EvoUI namespace must be registered.');
     });
 
+    evo_ui_test('Livewire constraint excludes releases with known remote code execution', function () use ($root): void {
+        $composer = json_decode((string) file_get_contents($root . '/composer.json'), true, 512, JSON_THROW_ON_ERROR);
+        $constraint = (string) ($composer['require']['livewire/livewire'] ?? '');
+
+        // GHSA-cj62-77f8-5j8p affects 4.3.2 through 4.4.13.
+        evo_ui_assert(preg_match('/^\^(4\.\d+\.\d+)$/', $constraint, $matches) === 1, 'Livewire must use a single caret constraint on 4.x.');
+        evo_ui_assert(version_compare($matches[1], '4.4.14', '>='), 'Livewire must be at least 4.4.14 (GHSA-cj62-77f8-5j8p).');
+    });
+
     evo_ui_test('Livewire foundation bootstrap provides testing concern shims', function () use ($root): void {
         require_once $root . '/src/Livewire/Foundation/bootstrap.php';
 
